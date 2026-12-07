@@ -37,7 +37,6 @@ O resultado principal é o **excesso de deslocamento**: a diferença entre o tem
 | Origem | sede de cada município, como nó próprio ligado ao nó mais próximo da malha por um trecho de acesso (distância × 1,3 ÷ 30 km/h) |
 | Destino elegível | município onde foram realizadas pelo menos N internações de urgência em 2024, de qualquer residência (elegibilidade **observada**, não capacidade) |
 
-Detalhes e alternativas consideradas em [`planejamento/02_arquitetura.md`](planejamento/02_arquitetura.md).
 
 ## Algoritmos da unidade
 
