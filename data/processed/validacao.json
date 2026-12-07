@@ -1,0 +1,130 @@
+{
+  "pares_networkx": 200,
+  "divergencias": 0,
+  "astar": [
+    {
+      "algoritmo": "Dijkstra",
+      "velocidade_h_kmh": null,
+      "admissivel": true,
+      "visitados_medio": 12403.575,
+      "ms_medio": 24.412934884999657,
+      "rotas_subotimas": 0,
+      "excesso_medio_pct": 0.0
+    },
+    {
+      "algoritmo": "A*",
+      "velocidade_h_kmh": 110.0,
+      "admissivel": true,
+      "visitados_medio": 7688.215,
+      "ms_medio": 21.77464866500017,
+      "rotas_subotimas": 0,
+      "excesso_medio_pct": 0.0
+    },
+    {
+      "algoritmo": "A*",
+      "velocidade_h_kmh": 80.0,
+      "admissivel": false,
+      "visitados_medio": 5361.215,
+      "ms_medio": 17.719645315000037,
+      "rotas_subotimas": 0,
+      "excesso_medio_pct": 0.0
+    },
+    {
+      "algoritmo": "A*",
+      "velocidade_h_kmh": 60.0,
+      "admissivel": false,
+      "visitados_medio": 2295.57,
+      "ms_medio": 6.908697224999969,
+      "rotas_subotimas": 41,
+      "excesso_medio_pct": 0.4432660283335734
+    },
+    {
+      "algoritmo": "A*",
+      "velocidade_h_kmh": 40.0,
+      "admissivel": false,
+      "visitados_medio": 727.125,
+      "ms_medio": 2.252959129999823,
+      "rotas_subotimas": 162,
+      "excesso_medio_pct": 6.012339347050211
+    }
+  ],
+  "osrm": {
+    "pares": 27722,
+    "pearson": 0.987646992687984,
+    "erro_medio_h": -0.27883156270773735,
+    "erro_absoluto_medio_h": 0.309280869039968,
+    "razao_mediana": 0.9005262789155416,
+    "piores_pares": [
+      {
+        "origem": "240140",
+        "destino": "240440",
+        "horas": 6.19,
+        "nosso_h": 5.06,
+        "dif_h": -1.13
+      },
+      {
+        "origem": "241500",
+        "destino": "240440",
+        "horas": 6.04,
+        "nosso_h": 4.93,
+        "dif_h": -1.11
+      },
+      {
+        "origem": "241420",
+        "destino": "240440",
+        "horas": 5.96,
+        "nosso_h": 4.87,
+        "dif_h": -1.09
+      },
+      {
+        "origem": "240140",
+        "destino": "241105",
+        "horas": 5.96,
+        "nosso_h": 4.87,
+        "dif_h": -1.09
+      },
+      {
+        "origem": "240220",
+        "destino": "240440",
+        "horas": 5.84,
+        "nosso_h": 4.75,
+        "dif_h": -1.09
+      },
+      {
+        "origem": "240140",
+        "destino": "240145",
+        "horas": 5.94,
+        "nosso_h": 4.86,
+        "dif_h": -1.08
+      },
+      {
+        "origem": "240120",
+        "destino": "240440",
+        "horas": 5.69,
+        "nosso_h": 4.61,
+        "dif_h": -1.08
+      },
+      {
+        "origem": "241500",
+        "destino": "241105",
+        "horas": 5.82,
+        "nosso_h": 4.74,
+        "dif_h": -1.08
+      },
+      {
+        "origem": "240980",
+        "destino": "240440",
+        "horas": 5.96,
+        "nosso_h": 4.89,
+        "dif_h": -1.07
+      },
+      {
+        "origem": "240110",
+        "destino": "240140",
+        "horas": 5.73,
+        "nosso_h": 4.67,
+        "dif_h": -1.06
+      }
+    ]
+  }
+}

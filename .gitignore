@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Dados brutos (grandes, regeneráveis por scripts/01_baixar_malha.py)
+data/raw/*
+!data/raw/.gitkeep
+cache/
+
+# Sistema
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vídeos renderizados das motions (grandes, regeneráveis por motions/*.py)
+motions/saida/
+planejamento/

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SUS-Router · urgência no RN</title>
+    <meta
+      name="description"
+      content="Tempo de estrada até a internação de urgência do SUS no Rio Grande do Norte, com Dijkstra, Dijkstra de múltiplas origens e A* rodando no navegador."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css" />
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <div id="mapa" role="application" aria-label="Mapa do Rio Grande do Norte"></div>
+
+    <button id="abrir-painel" type="button" aria-controls="painel" aria-expanded="true">Painel</button>
+
+    <aside id="painel" aria-label="Controles e resultados">
+      <header>
+        <p class="sobretitulo">DCA3702 · Projeto final · Unidade 3</p>
+        <h1>SUS-Router</h1>
+        <p class="resumo">
+          Para onde o paciente do SUS no RN vai quando precisa de internação de urgência, quanto tempo de estrada
+          isso custa, e quanto custaria se ele fosse ao polo mais próximo.
+        </p>
+        <p id="aviso-sintetico" class="alerta" hidden>
+          Grafo <strong>sintético</strong> de desenvolvimento: as rotas e os tempos não são reais.
+        </p>
+      </header>
+
+      <!-- 1. Rota entre dois municípios -------------------------------------------------- -->
+      <section>
+        <h2>Menor caminho</h2>
+        <p id="instrucao" class="instrucao">Clique em um município para definir a origem.</p>
+        <dl class="pontos">
+          <div>
+            <dt><span class="marca origem"></span>Origem</dt>
+            <dd id="nome-origem">não definida</dd>
+          </div>
+          <div>
+            <dt><span class="marca destino"></span>Destino</dt>
+            <dd id="nome-destino">não definido</dd>
+          </div>
+        </dl>
+        <div class="linha-botoes" id="atalhos" hidden>
+          <button id="ir-historico" type="button">Destino em 2024</button>
+          <button id="ir-proximo" type="button">Polo mais próximo</button>
+        </div>
+
+        <table id="tabela-rotas" class="resultado cartao" hidden>
+          <thead>
+            <tr>
+              <th>Mostrar busca</th>
+              <th>Tempo</th>
+              <th>Nós visitados</th>
+              <th>ms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><label><input type="radio" name="explorados" value="dijkstra" checked /> Dijkstra</label></td>
+              <td id="d-tempo"></td>
+              <td id="d-vis"></td>
+              <td id="d-ms"></td>
+            </tr>
+            <tr>
+              <td><label><input type="radio" name="explorados" value="astar" /> A*</label></td>
+              <td id="a-tempo"></td>
+              <td id="a-vis"></td>
+              <td id="a-ms"></td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="economia" class="nota" hidden></p>
+
+        <div id="bloco-heuristica" hidden>
+          <label class="controle" for="vel-h">
+            <span>Velocidade da heurística do A*: <output id="vel-h-valor">–</output> km/h</span>
+            <input id="vel-h" type="range" min="30" max="120" step="5" />
+          </label>
+          <p id="vel-h-dica" class="nota"></p>
+        </div>
+
+        <div class="linha-botoes">
+          <button id="animar" type="button" class="primario" disabled>Animar a busca</button>
+          <button id="limpar-rota" type="button">Limpar rota</button>
+        </div>
+        <p class="nota legenda-rotas" id="legenda-rotas" hidden>
+          <span class="traco rota"></span> menor caminho ·
+          <span class="traco proximo"></span> até o polo mais próximo ·
+          <span class="ponto-visitado"></span> nós visitados
+        </p>
+      </section>
+
+      <!-- 2. Município de origem --------------------------------------------------------- -->
+      <section id="secao-municipio" hidden>
+        <h2>Município de origem</h2>
+        <h3 id="m-nome"></h3>
+        <dl class="metricas cartao">
+          <div><dt>Urgências de moradores em 2024</dt><dd id="m-int"></dd></div>
+          <div><dt>Tempo médio até onde foram internados</dt><dd id="m-t-hist"></dd></div>
+          <div><dt>Polo mais próximo</dt><dd id="m-polo"></dd></div>
+          <div><dt>Tempo até ele</dt><dd id="m-t-prox"></dd></div>
+          <div><dt>Excesso médio por internação</dt><dd id="m-excesso"></dd></div>
+          <div><dt>Pacientes-hora em excesso no ano</dt><dd id="m-ph"></dd></div>
+        </dl>
+        <h4>Onde os moradores foram internados</h4>
+        <ol id="m-destinos" class="destinos"></ol>
+      </section>
+
+      <!-- 3. Cenário de polos ------------------------------------------------------------ -->
+      <section>
+        <h2>E se um polo parar?</h2>
+        <p class="instrucao">
+          Desligue polos e veja o estado inteiro se recalcular: uma busca de Dijkstra de múltiplas origens acha o polo
+          ativo mais próximo de cada município.
+        </p>
+        <label class="controle" for="limiar">
+          <span>Polo = município com pelo menos <output id="limiar-valor">365</output> urgências/ano</span>
+          <input id="limiar" type="range" min="0" max="6" step="1" value="3" />
+        </label>
+        <p class="nota">
+          Elegibilidade <em>observada</em>: o município internou urgência em 2024. Não mede leitos nem especialidade; com
+          limiar baixo, uma maternidade pequena vira "polo" para um infarto.
+        </p>
+        <details open>
+          <summary>Polos (<span id="polos-contagem">0</span>) · desmarque para desligar</summary>
+          <div class="linha-botoes">
+            <button id="ligar-todos" type="button">Ligar todos</button>
+          </div>
+          <div id="polos-lista" class="polos-lista"></div>
+        </details>
+        <dl class="metricas" aria-live="polite">
+          <div><dt>Pacientes-hora de estrada no ano</dt><dd id="r-cenario">–</dd></div>
+          <div><dt>Variação contra 2024</dt><dd id="r-variacao">–</dd></div>
+          <div><dt>Em excesso sobre o polo mais próximo</dt><dd id="r-excesso">–</dd></div>
+          <div><dt>Internações redirecionadas</dt><dd id="r-redirecionadas">–</dd></div>
+        </dl>
+        <p id="r-busca" class="nota"></p>
+        <label class="controle" for="cor-por">
+          <span>Colorir municípios por</span>
+          <select id="cor-por">
+            <option value="horasExcesso">Excesso sobre o polo mais próximo</option>
+            <option value="aumento">Aumento contra 2024</option>
+            <option value="horasCenario">Tempo médio de estrada</option>
+          </select>
+        </label>
+        <div id="legenda-cores" class="legenda-cores" aria-hidden="true"></div>
+      </section>
+
+      <footer>
+        <p>
+          <strong>Não é ferramenta de decisão clínica.</strong> O SUS-Router não sabe quantos leitos estão livres nem
+          como a regulação decide o destino. Excesso alto é achado a investigar, não erro do SUS.
+        </p>
+        <p>
+          Internações: SIH/SUS 2024 (DATASUS). Malha viária
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores do OpenStreetMap</a>.
+          <!-- TODO: trocar pelo link do repositório quando ele existir -->
+          <a id="link-repo" href="https://github.com/luiz-pytech" target="_blank" rel="noopener">Código e dados no GitHub</a>
+        </p>
+      </footer>
+    </aside>
+
+    <div id="carregando">Carregando a malha viária…</div>
+
+    <script src="vendor/leaflet-1.9.4/leaflet.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

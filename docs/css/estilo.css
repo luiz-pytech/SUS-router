@@ -1,0 +1,462 @@
+:root {
+  /* Paleta (post de referência do Luiz): Azul Casco 60% principal, Branco Vela 30% secundária,
+     Amarelo Boia 10% destaque. O amarelo fica só no que pede clique (botões de ação). */
+  --azul-casco: #0e1a2b;
+  --azul-casco-2: #16263d; /* superfícies elevadas sobre o fundo azul */
+  --azul-casco-3: #22364f; /* bordas e divisórias */
+  --branco-vela: #e9f1f5;
+  --amarelo-boia: #ffc83d;
+  --fundo: var(--azul-casco);
+  --superficie: var(--azul-casco-2);
+  --texto: var(--branco-vela);
+  --texto-suave: #9fb0c3;
+  --borda: var(--azul-casco-3);
+  --destaque: var(--amarelo-boia);
+  --origem: var(--branco-vela);
+  --destino: var(--branco-vela);
+  --rota: var(--branco-vela);
+  --proximo: #7f9bb8;
+  --visitado: #6f8fb0;
+  --alerta-fundo: #3a2f12;
+  --alerta-texto: var(--amarelo-boia);
+  --raio: 10px;
+  --largura-painel: 380px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--fundo);
+  overflow: hidden;
+}
+
+#mapa {
+  position: fixed;
+  inset: 0;
+}
+
+/* ---------------------------------------------------------------- painel */
+
+#painel {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  width: var(--largura-painel);
+  max-width: calc(100vw - 24px);
+  overflow-y: auto;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+#painel[hidden] {
+  display: none;
+}
+
+#painel header,
+#painel section,
+#painel footer {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--borda);
+}
+
+#painel footer {
+  border-bottom: none;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+#painel footer a {
+  color: var(--destaque);
+}
+
+.sobretitulo {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+h1 {
+  margin: 2px 0 6px;
+  font-size: 1.35rem;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+h4 {
+  margin: 12px 0 4px;
+  font-size: 0.85rem;
+}
+
+.resumo,
+.instrucao {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.nota {
+  margin: 6px 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+.alerta {
+  margin: 8px 0 0;
+  padding: 6px 8px;
+  border-radius: var(--raio);
+  background: var(--alerta-fundo);
+  color: var(--alerta-texto);
+  font-size: 0.82rem;
+}
+
+#abrir-painel {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1001;
+  display: none;
+}
+
+/* ---------------------------------------------------------------- controles */
+
+button {
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--branco-vela);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--amarelo-boia);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.primario {
+  background: var(--amarelo-boia);
+  border-color: var(--amarelo-boia);
+  color: var(--azul-casco);
+  font-weight: 700;
+}
+
+button.primario:hover:not(:disabled) {
+  filter: brightness(1.05);
+  border-color: var(--amarelo-boia);
+}
+
+.linha-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.controle {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 4px;
+  font-size: 0.85rem;
+}
+
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--amarelo-boia);
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+select {
+  width: 100%;
+  padding: 5px;
+  font: inherit;
+  font-size: 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--azul-casco);
+  color: var(--texto);
+}
+
+details summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.polos-lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 0.82rem;
+}
+
+.polos-lista label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.polos-lista small {
+  color: var(--texto-suave);
+}
+
+/* ---------------------------------------------------------------- resultados */
+
+.pontos,
+.metricas {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.pontos div,
+.metricas div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+dt {
+  color: var(--texto-suave);
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.marca {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.marca.origem {
+  background: var(--origem);
+}
+
+.marca.origem {
+  box-shadow: inset 0 0 0 3px var(--azul-casco), 0 0 0 1px var(--branco-vela);
+}
+
+.marca.destino {
+  background: var(--destino);
+}
+
+/* Cartões em Branco Vela, como os cartões claros do post de referência. */
+.cartao {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: var(--raio);
+  background: var(--branco-vela);
+  color: var(--azul-casco);
+}
+
+.cartao dt,
+.cartao .resultado th {
+  color: #4a5a6e;
+}
+
+.cartao .resultado th,
+.cartao .resultado td {
+  border-bottom-color: #cfdbe3;
+}
+
+.cartao .nota {
+  color: #4a5a6e;
+}
+
+.resultado {
+  width: 100%;
+  margin: 8px 0;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.resultado th,
+.resultado td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--borda);
+  text-align: right;
+}
+
+.resultado th:first-child,
+.resultado td:first-child {
+  text-align: left;
+}
+
+.resultado th {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.traco {
+  display: inline-block;
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.traco.rota {
+  background: var(--rota);
+}
+
+.traco.proximo {
+  background: repeating-linear-gradient(90deg, var(--proximo) 0 5px, transparent 5px 8px);
+}
+
+.ponto-visitado {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--visitado);
+  vertical-align: middle;
+}
+
+.destinos {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.82rem;
+}
+
+.legenda-cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+}
+
+.legenda-cores i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--azul-casco-3);
+  vertical-align: middle;
+}
+
+#carregando {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: rgba(14, 26, 43, 0.92);
+  color: var(--branco-vela);
+}
+
+#carregando[hidden] {
+  display: none;
+}
+
+/* Deixa espaço para o painel ao enquadrar o mapa em telas largas. */
+.leaflet-left {
+  left: calc(var(--largura-painel) + 24px);
+}
+
+@media (max-width: 760px) {
+  #abrir-painel {
+    display: block;
+  }
+
+  #painel {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-width: none;
+    height: 55vh;
+  }
+
+  .leaflet-left {
+    left: 0;
+  }
+}
+
+/* Controles do Leaflet no tema escuro. */
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--azul-casco-2);
+  color: var(--branco-vela);
+  border-bottom-color: var(--azul-casco-3);
+}
+
+.leaflet-container {
+  background: var(--azul-casco);
+}
+
+/* Escurece os azulejos claros do OSM para combinar com o Azul Casco.
+   invert + hue-rotate(180deg) mantém água azul e mato verde, só no escuro. */
+.azulejos-base {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.85) saturate(0.5);
+}
+
+.leaflet-control-attribution {
+  background: rgba(14, 26, 43, 0.8) !important;
+  color: var(--texto-suave);
+}
+
+.leaflet-control-attribution a {
+  color: var(--branco-vela);
+}
+
+.leaflet-tooltip {
+  background: var(--branco-vela);
+  color: var(--azul-casco);
+  border: none;
+}
