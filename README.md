@@ -94,6 +94,7 @@ README.md               este arquivo (vira o README da entrega)
 planejamento/           escopo, arquitetura, cronograma, decisões e riscos
 src/susrouter/          pacote Python: malha, dados, algoritmos, métricas, exportação
 scripts/                pontos de entrada do pipeline (rodar em ordem)
+notebooks/              narrativa e figuras; chamam o pacote, não reimplementam nada
 tests/                  testes do pacote Python (pytest)
 data/raw/               downloads brutos (fora do git)
 data/processed/         dados derivados versionados (pequenos)

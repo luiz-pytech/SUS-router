@@ -1,6 +1,6 @@
 """Exportação dos JSON lidos pela página (``docs/data/``).
 
-O formato é o contrato entre Python e JavaScript, descrito em ``planejamento/02_arquitetura.md``.
+O formato é o contrato entre Python e JavaScript: arrays paralelos (CSR) em vez de objetos por nó.
 Qualquer mudança de formato precisa incrementar :data:`VERSAO_FORMATO`, que a página confere.
 """
 
