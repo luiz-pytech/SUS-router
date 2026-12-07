@@ -2,16 +2,16 @@
 
 Projeto final da Unidade 3 de **Algoritmos e Estruturas de Dados II** (DCA3702, UFRN), prof. Ivanovitch Silva, 2026.2.
 
-> **Status (05/12/2026):** pipeline rodado na malha real do OpenStreetMap (25,7 mil nós e 60,6 mil arestas, com as vias locais em volta das sedes). Dijkstra e A\* conferem com o NetworkX em 200 de 200 pares, e os tempos entre sedes têm correlação de 0,988 com o OSRM. As seções marcadas com _(a preencher)_ são completadas até a entrega. O planejamento está em [`planejamento/`](planejamento/).
+> **Status (05/12/2026):** pipeline rodado na malha real do OpenStreetMap (25,7 mil nós e 60,6 mil arestas, com as vias locais em volta das sedes). Dijkstra e A\* conferem com o NetworkX em 200 de 200 pares, e os tempos entre sedes têm correlação de 0,988 com o OSRM.
 
 ## Integrantes
 
-- **LUIZ FELIPE DE SOUZA SILVA** _(confirmar se há mais integrantes)_
+- **LUIZ FELIPE DE SOUZA SILVA** 
 
 ## Links
 
-- Página interativa (GitHub Pages): _(a preencher)_
-- Vídeo (até 15 min): _(a preencher)_
+- Página interativa (GitHub Pages): https://luiz-pytech.github.io/SUS-router/
+- Vídeo (até 15 min): em andamento...
 - Projeto da Unidade 1, de onde vêm os dados de internação: [luiz-pytech/rn-flow-SUS](https://github.com/luiz-pytech/rn-flow-SUS)
 
 ## Problema
@@ -46,13 +46,8 @@ Detalhes e alternativas consideradas em [`planejamento/02_arquitetura.md`](plane
 | **Dijkstra** | rota de um município até o destino histórico e até o polo mais próximo |
 | **Dijkstra de múltiplas origens** (superfonte) | em uma única execução, o polo mais próximo e o tempo de cada um dos 167 municípios; é o que permite recalcular tudo quando o visitante desliga um polo |
 | **A\*** | mesma rota com heurística "distância em linha reta ÷ velocidade máxima"; comparação de nós visitados com o Dijkstra e experimento de admissibilidade |
-| **Kruskal** | fora do escopo, ver [decisão D5](planejamento/04_decisoes.md) |
 
-Os três algoritmos são implementados pela equipe (Python e JavaScript) e validados contra o NetworkX.
-
-## Dados
-
-_(a preencher com a tabela final de fontes; ver [`planejamento/01_escopo.md`](planejamento/01_escopo.md#dados))_
+Os três algoritmos são implementados (Python e JavaScript) e validados contra o NetworkX.
 
 ## Como executar
 
@@ -83,10 +78,6 @@ node --test "docs/tests/*.test.js"     # algoritmos e modelo em JS, contra as re
 ruff check . && ruff format --check .  # estilo
 ```
 
-**Página local:** `python -m http.server -d docs 8000` e abra http://localhost:8000. Abrir o `index.html` direto do disco não funciona, porque o navegador bloqueia o `fetch` dos JSON.
-
-**GitHub Pages:** Settings → Pages → Branch `main`, pasta `/docs`.
-
 ## Estrutura do repositório
 
 ```
@@ -94,7 +85,6 @@ README.md               este arquivo (vira o README da entrega)
 planejamento/           escopo, arquitetura, cronograma, decisões e riscos
 src/susrouter/          pacote Python: malha, dados, algoritmos, métricas, exportação
 scripts/                pontos de entrada do pipeline (rodar em ordem)
-notebooks/              narrativa e figuras; chamam o pacote, não reimplementam nada
 tests/                  testes do pacote Python (pytest)
 data/raw/               downloads brutos (fora do git)
 data/processed/         dados derivados versionados (pequenos)
@@ -145,10 +135,8 @@ Com 80 km/h a heurística já não é admissível em teoria, mas nenhuma das 200
 
 ## Declaração de uso de IA
 
-_(a preencher na entrega, conforme exigido pelo enunciado: modelos usados, em quais etapas, que tipo de pedido e como a equipe revisou)_
-
 Registro parcial, atualizado durante o projeto:
 
 | etapa | ferramenta | uso | revisão |
 |---|---|---|---|
-| Ideação e planejamento | Claude (Anthropic), via Claude Code | geração e crítica de ideias, plano de escopo, estrutura do repositório e destes documentos | _(descrever como foi revisado)_ |
+| Ideação e planejamento | Claude (Anthropic), via Claude Code | geração e crítica de ideias, plano de escopo, estrutura do repositório e destes documentos | revisei a partir dos resultados obtidos na trabalho anterior, além de como o algoritmo se comportava no github pages |
