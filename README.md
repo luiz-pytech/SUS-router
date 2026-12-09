@@ -2,7 +2,7 @@
 
 Projeto final da Unidade 3 de **Algoritmos e Estruturas de Dados II** (DCA3702, UFRN), prof. Ivanovitch Silva, 2026.2.
 
-> **Status (05/12/2026):** pipeline rodado na malha real do OpenStreetMap (25,7 mil nós e 60,6 mil arestas, com as vias locais em volta das sedes). Dijkstra e A\* conferem com o NetworkX em 200 de 200 pares, e os tempos entre sedes têm correlação de 0,988 com o OSRM.
+> **Status (09/12/2026, entrega):** pipeline rodado na malha real do OpenStreetMap (25,7 mil nós e 60,6 mil arestas, com as vias locais em volta das sedes). Dijkstra e A\* conferem com o NetworkX em 200 de 200 pares, e os tempos entre sedes têm correlação de 0,988 com o OSRM.
 
 ## Integrantes
 
@@ -11,7 +11,7 @@ Projeto final da Unidade 3 de **Algoritmos e Estruturas de Dados II** (DCA3702, 
 ## Links
 
 - Página interativa (GitHub Pages): https://luiz-pytech.github.io/SUS-router/
-- Vídeo (até 15 min): em andamento...
+- Vídeo (até 15 min): https://youtu.be/KbONBIthWNo
 - Projeto da Unidade 1, de onde vêm os dados de internação: [luiz-pytech/rn-flow-SUS](https://github.com/luiz-pytech/rn-flow-SUS)
 
 ## Problema
@@ -48,6 +48,8 @@ O resultado principal é o **excesso de deslocamento**: a diferença entre o tem
 
 Os três algoritmos são implementados (Python e JavaScript) e validados contra o NetworkX.
 
+Kruskal não entra porque o problema é de caminho mínimo: uma árvore geradora mínima conecta todos os nós com o menor custo total, mas não diz quanto tempo um paciente leva até o polo.
+
 ## Como executar
 
 Python 3.12 e Node.js 18 ou mais novo (só para os testes do JavaScript). Na raiz do repositório:
@@ -80,8 +82,7 @@ ruff check . && ruff format --check .  # estilo
 ## Estrutura do repositório
 
 ```
-README.md               este arquivo (vira o README da entrega)
-planejamento/           escopo, arquitetura, cronograma, decisões e riscos
+README.md               este arquivo
 src/susrouter/          pacote Python: malha, dados, algoritmos, métricas, exportação
 scripts/                pontos de entrada do pipeline (rodar em ordem)
 tests/                  testes do pacote Python (pytest)
@@ -97,7 +98,12 @@ docs/vendor/            Leaflet 1.9.4 (licença BSD-2), servido localmente para 
 
 ## Resultados
 
-_(parcial; a análise completa entra até a entrega)_
+**Excesso de deslocamento** (limiar de 365 urgências/ano, 21 polos, 134.160 internações de urgência em 2024):
+
+- Somando os 167 municípios, o excesso é de **42.952 pacientes-hora de estrada por ano** em relação ao polo elegível mais próximo.
+- Os maiores totais são de Caicó (1.702 pacientes-hora), Assú (1.685), Touros (1.359), Currais Novos (1.352) e João Câmara (1.283).
+- Assú é polo pelo próprio critério, mas cerca de 70% das suas urgências foram internadas em Mossoró; o tempo médio de estrada até a internação dos seus moradores é de 52 minutos.
+- Exemplo usado na demonstração: de Umarizal, o destino histórico fica a 68 minutos e o polo mais próximo a 48, cerca de 21 minutos a mais por internação.
 
 **Validação** (`scripts/03_validar.py`, `data/processed/validacao.json`):
 
@@ -134,8 +140,13 @@ Com 80 km/h a heurística já não é admissível em teoria, mas nenhuma das 200
 
 ## Declaração de uso de IA
 
-Registro parcial, atualizado durante o projeto:
+Fiz o trabalho sozinho, com auxílio de IA generativa, principalmente o Claude (Anthropic, via Claude Code), como digo na abertura do vídeo. O uso foi em três frentes: planejamento, partes do código e edição do vídeo.
 
 | etapa | ferramenta | uso | revisão |
 |---|---|---|---|
-| Ideação e planejamento | Claude (Anthropic), via Claude Code | geração e crítica de ideias, plano de escopo, estrutura do repositório e destes documentos | revisei a partir dos resultados obtidos na trabalho anterior, além de como o algoritmo se comportava no github pages |
+| Ideação e planejamento | Claude (Anthropic), via Claude Code | geração e crítica de ideias, plano de escopo, estrutura do repositório e destes documentos | revisei a partir dos resultados obtidos no trabalho anterior, além de como o algoritmo se comportava no github pages |
+| Código | Claude (Anthropic), via Claude Code | escrita de partes do pacote `src/susrouter`, dos scripts de processamento, da página em `docs/` e dos testes | rodei o pipeline com a malha real no meu computador, conferi a validação contra o NetworkX e o OSRM, testei a página publicada e corrigi o que encontrei |
+| Documentação | Claude (Anthropic), via Claude Code | redação e revisão deste README | revisei o texto e ajustei as conclusões |
+| Vídeo | Claude (Anthropic), via Claude Code | roteiro, animações (`motions/`), transcrição automática para localizar os cortes e edição final | gravei todas as falas e a demonstração, assisti à edição e pedi as correções de corte e de posição da câmera |
+
+As decisões de modelagem (o que é nó, aresta e peso, o limiar de elegibilidade e o recorte do problema) e todos os números apresentados foram conferidos por mim nos resultados gerados pelos scripts.

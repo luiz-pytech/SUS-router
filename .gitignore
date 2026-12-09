@@ -21,3 +21,6 @@ Thumbs.db
 # Vídeos renderizados das motions (grandes, regeneráveis por motions/*.py)
 motions/saida/
 planejamento/
+
+# Gravações brutas e vídeo editado (grandes; o vídeo final vai para o YouTube)
+vid/
